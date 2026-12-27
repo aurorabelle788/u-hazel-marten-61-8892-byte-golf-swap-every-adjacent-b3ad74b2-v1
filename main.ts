@@ -1,3 +1,12 @@
 import fs from "node:fs";
-const [name] = fs.readdirSync("/input");
-fs.writeFileSync("/output/" + name.replace(/in$/, "out"), fs.readFileSync("/input/" + name, "utf8").replace(/([^\n])([^\n])/gu, "$2$1"));
+const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const [inputName] = fs.readdirSync(inputDirectory);
+const outputName = inputName.replace(/in$/, "out");
+const inputPath = inputDirectory + "/" + inputName;
+const outputPath = outputDirectory + "/" + outputName;
+const encoding = "utf8";
+const text = fs.readFileSync(inputPath, encoding);
+const pairPattern = /([^\n])([^\n])/gu;
+const swappedText = text.replace(pairPattern, "$2$1");
+fs.writeFileSync(outputPath, swappedText, encoding);
